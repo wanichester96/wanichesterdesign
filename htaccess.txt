@@ -1,0 +1,11 @@
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+  Header always set Content-Security-Policy "frame-ancestors 'none'; upgrade-insecure-requests" "expr=%{HTTPS} == 'on'"
+  Header always set X-Content-Type-Options "nosniff" "expr=%{HTTPS} == 'on'"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin" "expr=%{HTTPS} == 'on'"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()" "expr=%{HTTPS} == 'on'"
+</IfModule>
