@@ -402,7 +402,7 @@
     }
     // Paste your Apps Script web app URL (it ends in /exec) between the quotes.
     const APPS_SCRIPT_URL = '';
-    const hasServer = APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/AKfycbxzPnaBRrMKb9Df8voC4mJAqazRzUT_HfRLCTwnMvIkVFA_ZkE_EqeOhcovFPMXDZd3lw/exec');
+    const hasServer = APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/AKfycbw_vFvQ1QlbGsXYI-rknbTwEUKJw6RhfFkMzD7IdqsLd17MVL81GnuZrR008PsqXsZA1A/exec');
     $('preview-note').hidden = hasServer;
     async function callServer(method, data) {
       if (!hasServer) throw new Error('This feature is not connected yet. Please contact the maker.');
