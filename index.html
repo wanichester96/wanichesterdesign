@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#200f11">
   <meta name="description" content="Wanichester Design makes bespoke websites for small businesses, independent makers, and dreamers.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Pf5Cx2bhnWF4j5kYguDT7JV90CkQqPP9SEVoakIqpxg=' 'sha256-Ud67sgh1fRWuUdLAwkC5U/OBlOC6O+IuQvcVwyZH/MY=' 'sha256-OdirmXltx6WUBPx6BaZtsj0mYgq04pO2akzP0zlQoFQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: https://d8j0ntlcm91z4.cloudfront.net; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <script>if(location.protocol==='http:'&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
   <title>Wanichester Design — Bespoke Web Design</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap');
@@ -153,6 +156,11 @@
       html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.stage-art{transform:none}
     }
 
+    .consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:400}
+    .consent input:not([type=file]){width:22px;min-height:22px;height:22px;flex:none}
+    .legal{padding:30px 0;background:#1e0e10;color:var(--muted);font-size:14px;scroll-margin-top:90px}
+    .legal summary{cursor:pointer;min-height:44px;font-weight:700;color:var(--ivory)}
+    .legal h3{font-size:25px;margin:18px 0 8px}
     /* one continuous scroll: sticky menu, collage layers, torn edges, staged fades */
     .masthead{position:sticky;top:0;z-index:8}
     .chapter{scroll-margin-top:80px;isolation:isolate;overflow:hidden;border:0!important}
@@ -246,7 +254,7 @@
     <section id="mood-board" class="chapter" aria-labelledby="mood-title">
       <div class="wrap">
         <div class="heading" data-reveal><p class="eyebrow act">Act III</p><h2 id="mood-title">Your Mood Board</h2><p>Send me the colors, images, and details you’d love to see on your site.</p></div>
-        <form class="card" id="mood-form">
+        <form class="card" id="mood-form" method="post">
           <div class="fields">
             <div><label for="client-name">Your name</label><input id="client-name" name="client-name" autocomplete="name" placeholder="e.g. Aina Rahman" maxlength="80" required></div>
             <div><label for="client-phone">WhatsApp number</label><input id="client-phone" name="client-phone" type="tel" autocomplete="tel" placeholder="e.g. +60 12 345 6789" maxlength="28" required></div>
@@ -259,6 +267,7 @@
           </label>
           <ul class="previews" id="previews" aria-label="Selected images"></ul>
           <progress id="upload-progress" max="100" value="0" aria-label="Upload progress" hidden></progress>
+          <label class="consent"><input type="checkbox" id="consent" required> <span>I have read the <a href="#privacy">Privacy Notice</a> and agree to my details and images being used for my website request.<br><span lang="ms">Saya telah membaca <a href="#privacy">Notis Privasi</a> dan bersetuju butiran serta imej saya digunakan untuk permintaan laman web saya.</span></span></label>
           <div class="form-end"><p class="fine" id="file-count">0 of 5 images selected</p><button class="button" id="upload-button" type="submit">Send mood board <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
           <p class="message" id="upload-message" role="status" aria-live="polite"></p>
           <p class="fine" id="preview-note" hidden>Uploads and QR unlocking are not connected yet.</p>
@@ -288,7 +297,7 @@
             <circle cx="55" cy="79" r="7" fill="#3d2121"/><path d="m52 82-3 11h12l-3-11Z" fill="#3d2121"/>
             <path d="M23 64h10m44 0h10M23 99h10m44 0h10" stroke="#f5d292" stroke-width="2"/>
           </svg>
-          <form id="lock-form">
+          <form id="lock-form" method="post">
             <label for="code">Four-digit code</label>
             <div class="code-row">
               <input id="code" inputmode="numeric" type="password" autocomplete="off" pattern="[0-9]{4}" maxlength="4" placeholder="••••" aria-describedby="lock-message" required>
@@ -305,8 +314,16 @@
     </section>
     <a class="float-contact" id="float-contact" href="https://wa.me/wanichester" target="_blank" rel="noopener noreferrer" aria-label="Contact the maker on WhatsApp" title="Contact the maker on WhatsApp" hidden><svg class="icon" aria-hidden="true"><use href="#chat"/></svg></a>
   </main>
-  <footer class="footer"><a href="#home">Wanichester Design <span aria-hidden="true">&nbsp;✦&nbsp;</span> Back to top</a></footer>
+  <section id="privacy" class="legal" aria-label="Privacy Notice"><div class="wrap"><details>
+    <summary>Privacy Notice / Notis Privasi</summary>
+    <h3>Privacy Notice</h3><ul><li>Who we are: Wanichesterdesign, trading as Wanichester Design.</li><li>What we collect: your name, WhatsApp number and uploaded images, which come directly from you. Our hosting and service providers may also log technical data such as your IP address.</li><li>Why: to understand your request, design your website and contact you about it.</li><li>Choice: giving these details is voluntary, but we cannot receive your mood board without them. You can contact us on WhatsApp instead.</li><li>Who else handles it: Google (form processing, storage and fonts), Amazon CloudFront (background images) and WhatsApp (if you message us). Your data may be processed outside Malaysia. We may also disclose it where the law requires.</li><li>How long we keep it: Until the website was send, then we delete it.</li><li>Your rights: you may ask to access or correct your data, withdraw consent or limit its use. Contact wanichester96@gmail.com, +601123112125, Wanichesterdesign.</li><li>Please do not upload images containing identity documents or other sensitive information, or other people’s personal details without their permission.</li></ul>
+    <div lang="ms"><h3>Notis Privasi</h3><ul><li>Siapa kami: Wanichesterdesign, berniaga sebagai Wanichester Design.</li><li>Data yang dikumpul: nama, nombor WhatsApp dan imej yang anda muat naik, yang diperoleh terus daripada anda. Penyedia pengehosan dan perkhidmatan kami juga mungkin merekodkan data teknikal seperti alamat IP anda.</li><li>Tujuan: untuk memahami permintaan anda, mereka bentuk laman web anda dan menghubungi anda mengenainya.</li><li>Pilihan: pemberian butiran ini adalah secara sukarela, tetapi kami tidak dapat menerima papan idea anda tanpanya. Anda boleh menghubungi kami melalui WhatsApp sebagai alternatif.</li><li>Pihak lain yang mengendalikannya: Google (pemprosesan borang, penyimpanan dan fon), Amazon CloudFront (imej latar) dan WhatsApp (jika anda menghantar mesej). Data anda mungkin diproses di luar Malaysia. Kami juga mungkin mendedahkannya jika dikehendaki oleh undang-undang.</li><li>Tempoh simpanan: Jaringan web sudah diserah, selepas itu kami memadamkannya.</li><li>Hak anda: anda boleh meminta untuk mengakses atau membetulkan data anda, menarik balik persetujuan atau mengehadkan penggunaannya. Hubungi wanichester96@gmail.com, +601123112125, Wanichesterdesign.</li><li>Jangan muat naik imej yang mengandungi dokumen pengenalan diri atau maklumat sensitif lain, atau butiran peribadi orang lain tanpa kebenaran mereka.</li></ul></div>
+  </details></div></section>
+  <footer class="footer"><div>Wanichesterdesign <br>Wanichesterdesign.space · wanichester96@gmail.com · +601123112125 </div><a href="#privacy">Privacy Notice / Notis Privasi</a><br><a href="#home">Wanichester Design <span aria-hidden="true">&nbsp;✦&nbsp;</span> Back to top</a></footer>
   <script>
+    const openNotice = () => { if (location.hash === '#privacy') document.querySelector('#privacy details').open = true; };
+    addEventListener('hashchange', openNotice); openNotice();
+    document.querySelectorAll('a[href="#privacy"]').forEach((a) => a.addEventListener('click', () => { document.querySelector('#privacy details').open = true; }));
     const $ = (id) => document.getElementById(id);
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const mobile = matchMedia('(max-width: 720px)');
@@ -408,7 +425,7 @@
       if (!hasServer) throw new Error('This feature is not connected yet. Please contact the maker.');
       try {
         // A plain-text body avoids a CORS preflight, which Apps Script cannot answer.
-        const res = await fetch(APPS_SCRIPT_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({method, data})});
+        const res = await fetch(APPS_SCRIPT_URL, {method:'POST', credentials:'omit', referrerPolicy:'no-referrer', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({method, data})});
         return await res.json();
       } catch {
         throw new Error('Could not reach the studio. Please try again.');
@@ -514,7 +531,7 @@
       if (!selected.length) { message('upload-message','Choose at least one JPG or PNG image.','error'); $('images').focus(); return; }
       if (!hasServer) { message('upload-message','Uploads are not connected yet. No files were sent.','error'); return; }
       uploading = true;
-      const formControls = [$('client-name'), $('client-phone'), $('images'), $('upload-button')];
+      const formControls = [$('client-name'), $('client-phone'), $('images'), $('consent'), $('upload-button')];
       formControls.forEach((control) => control.disabled = true);
       renderFiles();
       const progress = $('upload-progress');
