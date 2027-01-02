@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#200f11">
   <meta name="description" content="Wanichester Design makes bespoke websites for small businesses, independent makers, and dreamers.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Pf5Cx2bhnWF4j5kYguDT7JV90CkQqPP9SEVoakIqpxg=' 'sha256-Ud67sgh1fRWuUdLAwkC5U/OBlOC6O+IuQvcVwyZH/MY=' 'sha256-OdirmXltx6WUBPx6BaZtsj0mYgq04pO2akzP0zlQoFQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: https://d8j0ntlcm91z4.cloudfront.net https://d2ol7oe51mr4n9.cloudfront.net; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Pf5Cx2bhnWF4j5kYguDT7JV90CkQqPP9SEVoakIqpxg=' 'sha256-ZrqqhRpLxcbN4Cm+MZ0QOKcNylFnWniQA8rois/yaPQ=' 'sha256-OdirmXltx6WUBPx6BaZtsj0mYgq04pO2akzP0zlQoFQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: https://d8j0ntlcm91z4.cloudfront.net https://d2ol7oe51mr4n9.cloudfront.net; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
   <script>if(location.protocol==='http:'&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
   <title>Wanichester Design — Bespoke Web Design</title>
   <link rel="icon" type="image/png" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/3fe0a7e4-0ae3-418b-9a54-16c14d87bd5c.png">
@@ -158,6 +158,9 @@
       html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.stage-art{transform:none}
     }
 
+    .details{margin-top:18px}
+    .details .wide{grid-column:1/-1}
+    textarea{width:100%;font:inherit;background:#f8e8d0;color:#2b1a17;border:1px solid #bb895f;border-radius:3px;padding:9px 12px;resize:vertical}
     .consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:400}
     .consent input:not([type=file]){width:22px;min-height:22px;height:22px;flex:none}
     .legal{padding:30px 0;background:#1e0e10;color:var(--muted);font-size:14px;scroll-margin-top:90px}
@@ -294,8 +297,16 @@
           </label>
           <ul class="previews" id="previews" aria-label="Selected images"></ul>
           <progress id="upload-progress" max="100" value="0" aria-label="Upload progress" hidden></progress>
+          <div class="fields details">
+            <div><label for="business">Business name</label><input id="business" maxlength="120" required></div>
+            <div><label for="launch">Preferred launch date (optional)</label><input id="launch" type="date"></div>
+            <div class="wide"><label for="product">What products or services do you sell?</label><textarea id="product" rows="3" maxlength="1000" required></textarea></div>
+            <div class="wide"><label for="socials">Social media links or usernames (optional)</label><textarea id="socials" rows="3" maxlength="500" placeholder="Instagram, TikTok, Facebook"></textarea></div>
+            <div><label for="ssm">SSM registration number (if you have one)</label><input id="ssm" maxlength="40"></div>
+            <div class="wide"><label for="remarks">Remarks (optional)</label><textarea id="remarks" rows="3" maxlength="1500"></textarea></div>
+          </div>
           <label class="consent"><input type="checkbox" id="consent" required> <span>I have read the <a href="#privacy">Privacy Notice</a> and agree to my details being used for my website request and purchase record, and my phone number being shown on my website while it is active.<br><span lang="ms">Saya telah membaca <a href="#privacy">Notis Privasi</a> dan bersetuju butiran saya digunakan untuk permintaan laman web dan rekod pembelian, serta nombor telefon saya dipaparkan di laman web saya selagi ia aktif.</span></span></label>
-          <div class="form-end"><p class="fine" id="file-count">0 of 5 images selected</p><button class="button" id="upload-button" type="submit">Send mood board <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+          <div class="form-end"><p class="fine" id="file-count">0 of 5 images selected</p><button class="button" id="upload-button" type="submit">Send my details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
           <p class="message" id="upload-message" role="status" aria-live="polite"></p>
           <p class="fine" id="preview-note" hidden>Uploads and QR unlocking are not connected yet.</p>
         </form>
@@ -343,8 +354,8 @@
   </main>
   <section id="privacy" class="legal" aria-label="Privacy Notice"><div class="wrap"><details>
     <summary>Privacy Notice / Notis Privasi</summary>
-    <h3>Privacy Notice</h3><ul><li>Who we are: Wanichesterdesign, trading as Wanichester Design.</li><li>What we collect: your name, WhatsApp number and uploaded images, which come directly from you. Our hosting and service providers may also log technical data such as your IP address.</li><li>Why: to understand your request, design your website, contact you, keep a record of your purchase, and show your phone number on your website.</li><li>Choice: giving these details is voluntary, but we cannot receive your mood board without them. You can contact us on WhatsApp instead.</li><li>Who else handles it: Google (form processing, storage and fonts), Amazon CloudFront (background images) and WhatsApp (if you message us). Your data may be processed outside Malaysia. We may also disclose it where the law requires.</li><li>How long we keep it: we keep your phone number, for purchase reference and for display on your website, as long as your website is active. Your uploaded images are deleted after the website is delivered.</li><li>Your rights: you may ask to access or correct your data, withdraw consent or limit its use. Contact wanichester96@gmail.com, <a href="https://wa.me/wanichester" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg></a>, Wanichesterdesign.</li><li>Please do not upload images containing identity documents or other sensitive information, or other people’s personal details without their permission.</li></ul>
-    <div lang="ms"><h3>Notis Privasi</h3><ul><li>Siapa kami: Wanichesterdesign, berniaga sebagai Wanichester Design.</li><li>Data yang dikumpul: nama, nombor WhatsApp dan imej yang anda muat naik, yang diperoleh terus daripada anda. Penyedia pengehosan dan perkhidmatan kami juga mungkin merekodkan data teknikal seperti alamat IP anda.</li><li>Tujuan: untuk memahami permintaan anda, mereka bentuk laman web anda, menghubungi anda, menyimpan rekod pembelian anda, dan memaparkan nombor telefon anda di laman web anda.</li><li>Pilihan: pemberian butiran ini adalah secara sukarela, tetapi kami tidak dapat menerima papan idea anda tanpanya. Anda boleh menghubungi kami melalui WhatsApp sebagai alternatif.</li><li>Pihak lain yang mengendalikannya: Google (pemprosesan borang, penyimpanan dan fon), Amazon CloudFront (imej latar) dan WhatsApp (jika anda menghantar mesej). Data anda mungkin diproses di luar Malaysia. Kami juga mungkin mendedahkannya jika dikehendaki oleh undang-undang.</li><li>Tempoh simpanan: nombor telefon anda disimpan untuk rujukan pembelian dan paparan di laman web anda selagi laman web anda aktif. Imej yang dimuat naik dipadamkan selepas laman web diserahkan.</li><li>Hak anda: anda boleh meminta untuk mengakses atau membetulkan data anda, menarik balik persetujuan atau mengehadkan penggunaannya. Hubungi wanichester96@gmail.com, <a href="https://wa.me/wanichester" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg></a>, Wanichesterdesign.</li><li>Jangan muat naik imej yang mengandungi dokumen pengenalan diri atau maklumat sensitif lain, atau butiran peribadi orang lain tanpa kebenaran mereka.</li></ul></div>
+    <h3>Privacy Notice</h3><ul><li>Who we are: Wanichesterdesign, trading as Wanichester Design.</li><li>What we collect: your name, WhatsApp number, business name, products or services, social media accounts, SSM registration number, preferred launch date, remarks and uploaded images, which come directly from you. Our hosting and service providers may also log technical data such as your IP address.</li><li>Why: to understand your request, design your website, contact you, keep a record of your purchase, and show your phone number on your website.</li><li>Choice: giving these details is voluntary, but we cannot receive your mood board without them. You can contact us on WhatsApp instead.</li><li>Who else handles it: Google (form processing, storage and fonts), Amazon CloudFront (background images) and WhatsApp (if you message us). Your data may be processed outside Malaysia. We may also disclose it where the law requires.</li><li>How long we keep it: we keep your phone number, for purchase reference and for display on your website, as long as your website is active. Your business details are kept for the same period. Your uploaded images are deleted after the website is delivered.</li><li>Your rights: you may ask to access or correct your data, withdraw consent or limit its use. Contact wanichester96@gmail.com, <a href="https://wa.me/wanichester" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg></a>, Wanichesterdesign.</li><li>Please do not upload images containing identity documents or other sensitive information, or other people’s personal details without their permission.</li></ul>
+    <div lang="ms"><h3>Notis Privasi</h3><ul><li>Siapa kami: Wanichesterdesign, berniaga sebagai Wanichester Design.</li><li>Data yang dikumpul: nama, nombor WhatsApp, nama perniagaan, produk atau perkhidmatan, akaun media sosial, nombor pendaftaran SSM, tarikh pelancaran pilihan, catatan dan imej yang anda muat naik, yang diperoleh terus daripada anda. Penyedia pengehosan dan perkhidmatan kami juga mungkin merekodkan data teknikal seperti alamat IP anda.</li><li>Tujuan: untuk memahami permintaan anda, mereka bentuk laman web anda, menghubungi anda, menyimpan rekod pembelian anda, dan memaparkan nombor telefon anda di laman web anda.</li><li>Pilihan: pemberian butiran ini adalah secara sukarela, tetapi kami tidak dapat menerima papan idea anda tanpanya. Anda boleh menghubungi kami melalui WhatsApp sebagai alternatif.</li><li>Pihak lain yang mengendalikannya: Google (pemprosesan borang, penyimpanan dan fon), Amazon CloudFront (imej latar) dan WhatsApp (jika anda menghantar mesej). Data anda mungkin diproses di luar Malaysia. Kami juga mungkin mendedahkannya jika dikehendaki oleh undang-undang.</li><li>Tempoh simpanan: nombor telefon anda disimpan untuk rujukan pembelian dan paparan di laman web anda selagi laman web anda aktif. Butiran perniagaan anda disimpan untuk tempoh yang sama. Imej yang dimuat naik dipadamkan selepas laman web diserahkan.</li><li>Hak anda: anda boleh meminta untuk mengakses atau membetulkan data anda, menarik balik persetujuan atau mengehadkan penggunaannya. Hubungi wanichester96@gmail.com, <a href="https://wa.me/wanichester" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg></a>, Wanichesterdesign.</li><li>Jangan muat naik imej yang mengandungi dokumen pengenalan diri atau maklumat sensitif lain, atau butiran peribadi orang lain tanpa kebenaran mereka.</li></ul></div>
   </details></div></section>
   <footer class="footer"><div>Wanichesterdesign <br>Wanichesterdesign.space · wanichester96@gmail.com · <a href="https://wa.me/wanichester" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg></a> </div><a href="#privacy">Privacy Notice / Notis Privasi</a><br><a href="#home">Wanichester Design <span aria-hidden="true">&nbsp;✦&nbsp;</span> Back to top</a></footer>
   <script>
@@ -555,10 +566,12 @@
       if (!/^\+?[\d ()-]+$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g,''))) {
         message('upload-message','Enter a WhatsApp number with 7–15 digits.','error'); $('client-phone').focus(); return;
       }
+      if (!$('business').value.trim() || !$('product').value.trim()) { message('upload-message','Enter your business name and what you sell.','error'); return; }
       if (!selected.length) { message('upload-message','Choose at least one JPG or PNG image.','error'); $('images').focus(); return; }
       if (!hasServer) { message('upload-message','Uploads are not connected yet. No files were sent.','error'); return; }
       uploading = true;
-      const formControls = [$('client-name'), $('client-phone'), $('images'), $('consent'), $('upload-button')];
+      const formControls = [$('client-name'), $('client-phone'), $('images'), $('consent'), $('upload-button'), ...['business','launch','product','socials','ssm','remarks'].map($)];
+      const details = Object.fromEntries(['business','launch','product','socials','ssm','remarks'].map((id) => [id, $(id).value.trim()]));
       formControls.forEach((control) => control.disabled = true);
       renderFiles();
       const progress = $('upload-progress');
@@ -573,7 +586,7 @@
         }
         progress.removeAttribute('value');
         message('upload-message','Sending your mood board…');
-        const response = await callServer('submitMoodBoard',{name,phone,files});
+        const response = await callServer('submitMoodBoard',{name,phone,details,files});
         if (!response.ok) throw new Error(response.message);
         progress.value = 100;
         selected.splice(0).forEach(({url}) => URL.revokeObjectURL(url));
